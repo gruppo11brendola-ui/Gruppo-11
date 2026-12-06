@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Community · Berici.tà</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/photo-upload.js" defer></script><script src="/route-diagram.js" defer></script><script src="/community-examples.js" defer></script><script src="/community.js" defer></script>
+</head>
+<body>
+<header><a class="brand" href="/">Berici<span>.tà</span></a><a class="passport" href="/profilo">Accedi al tuo profilo</a><nav class="community-nav" aria-label="Aree del sito"><a href="/esplora">Esplora</a><a href="/mappe">Mappe</a><a href="/community" aria-current="page">Community</a></nav></header>
+<main class="community-main">
+<section class="community-hero"><div><p class="eyebrow">COMMUNITY BERICI.TÀ</p><h1>Ci vediamo<br><em>sui Berici.</em></h1><p>Racconta un’esperienza, consiglia un luogo o trova qualcuno con cui fare il prossimo percorso.</p><button class="button yellow" id="new-post">Condividi qualcosa</button></div><img src="/assets/brendola-veduta.jpg" alt="Veduta di Brendola tra le colline"></section>
+<section class="community-feed" aria-labelledby="feed-title">
+<div class="section-title"><h2 id="feed-title">Dalla community</h2><label>Mostra <select id="feed-filter"><option>Tutti</option><option>Esperienza</option><option>Recensione</option><option>Percorso</option><option>Cerco compagnia</option></select></label></div>
+<p id="feed-status" role="status">Caricamento dei contributi…</p><div id="feed"></div>
+</section>
+</main>
+<footer><a class="brand" href="/">Berici<span>.tà</span></a><a href="/esplora">Torna all’esplorazione</a></footer>
+<dialog id="compose">
+<form id="post-form">
+<div class="dialog-heading"><h2>Nuovo contributo</h2><button class="close" type="button" aria-label="Chiudi">×</button></div>
+<label>Nome o soprannome<input name="author" maxlength="40" required></label>
+<div class="form-pair"><label>Comune<select name="town"><option>Brendola</option><option>Val Liona</option><option>Colli Berici</option></select></label>
+<label>Tipo di contributo<select name="kind"><option>Esperienza</option><option>Recensione</option><option>Percorso</option><option>Cerco compagnia</option></select></label></div>
+<label>Titolo<input name="title" maxlength="100" required></label>
+<label id="rating-field" hidden>Valutazione<select name="rating"><option value="5">5 su 5</option><option value="4">4 su 5</option><option value="3">3 su 5</option><option value="2">2 su 5</option><option value="1">1 su 5</option></select></label>
+<label>Percorso o tappe <small id="route-optional">(facoltativo)</small><input name="route" maxlength="500" placeholder="Es. Brendola → Rocca → Pederiva"><small>Separa le tappe con una freccia (→) o un punto e virgola (;).</small></label><div id="route-preview"></div>
+<label>Il tuo racconto<textarea name="body" rows="4" maxlength="1500" required></textarea></label>
+<label>Foto (facoltativa)<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+<p>I contributi sono pubblici. Usa foto che puoi condividere e lascia i contatti personali fuori dal post.</p>
+<p id="post-status" role="status"></p><button class="button yellow" type="submit">Pubblica</button>
+</form>
+</dialog>
+<dialog id="thread">
+<div class="dialog-heading"><h2>Conversazione</h2><button class="close" type="button" aria-label="Chiudi">×</button></div>
+<div id="thread-post"></div><div id="replies"></div>
+<form id="reply-form"><label>Nome o soprannome<input name="author" maxlength="40" required></label><label>Rispondi pubblicamente<textarea name="body" maxlength="600" rows="3" required></textarea></label><p id="reply-status" role="status"></p><button class="button yellow" type="submit">Invia risposta</button></form>
+</dialog>
+</body></html>
